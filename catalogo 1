@@ -1,0 +1,251 @@
+# DEYVID STORE – Catálogo web
+
+Sitio estático (HTML, CSS y JavaScript puros).
+
+## Estructura
+- index.html: la página
+- css/style.css: colores y estilos (negro y dorado)
+- js/app.js: número de WhatsApp, categorías, colores, tallas y precios
+- img/: logo, favicon y fotos de productos
+
+## Cambiar un precio o agregar un producto
+Abre js/app.js, busca la categoría en `CATS` y edita `s` (tallas y precios) o agrega un producto en `items`. Guarda la foto en img/ y agrégala en `IMG`.
+
+## Publicar
+1. Sube esta carpeta a un repositorio de GitHub.
+2. En vercel.com elige "Add New > Project", importa el repositorio y pulsa Deploy (sin configuración extra).
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEYVID STORE | Catálogo</title>
+<meta name="description" content="Chalecos, casacas y lentes de sol para dama y caballero. Elige, escoge tu color y pide por WhatsApp.">
+<meta property="og:title" content="DEYVID STORE | Catálogo">
+<meta property="og:description" content="Chalecos, casacas y lentes de sol. Pide por WhatsApp.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><image href="img/logo.png" width="64" height="64"/></symbol></svg>
+
+<header><div class="wrap">
+<a class="brand" href="#inicio" data-go="home"><svg><use href="#lg"/></svg>DEYVID STORE</a>
+<a class="btn sm" id="hWa" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<main class="wrap">
+<div id="home">
+<div class="hero">
+<svg class="mark"><use href="#lg"/></svg>
+<h1>¿Qué abrigo buscas hoy?</h1>
+<p>Elige una categoría y mira solo lo que te interesa. Sin vueltas: escoges el color y nos escribes por WhatsApp.</p>
+<div class="picker" id="picker"></div>
+</div>
+<section>
+<div class="sec-h"><div><h2>Lo más pedido</h2><p>Un adelanto de cada categoría. Desliza.</p></div></div>
+<div class="row" id="feat"></div>
+</section>
+<section>
+<div class="sec-h"><div><h2>Compra con confianza</h2></div></div>
+<div class="trust">
+<div><b>Envíos a todo el Perú</b>Coordina por WhatsApp.</div>
+<div><b>Atención directa</b>Hablas con la tienda, sin bots.</div>
+<div><b>Elige tu color</b>Mira las opciones y pide la tuya.</div>
+<div><b>Pagos a coordinar</b>Te indicamos las opciones al pedir.</div>
+</div>
+</section>
+</div>
+
+<div id="cat" hidden>
+<section>
+<div class="bar"><button class="back" data-go="home">Volver al inicio</button><input type="search" id="q" placeholder="Buscar en esta categoría" aria-label="Buscar"></div>
+<h2 id="cTitle" style="font-size:clamp(34px,7vw,52px);color:var(--gold2);margin-bottom:10px"></h2>
+<p class="pain" id="cPain"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="none" hidden>No encontramos ese producto. Escríbenos y te ayudamos a conseguirlo.</div>
+</section>
+<section>
+<div class="sec-h"><div><h2>Otras opciones para ti</h2><p>Mira también estas categorías.</p></div></div>
+<div class="more" id="more"></div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+<svg><use href="#lg"/></svg>
+<div>DEYVID STORE · Lima, Perú</div>
+<div style="margin-top:4px">© 2026 Todos los derechos reservados</div>
+</div></footer>
+<a class="btn fab" id="fab" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+
+<script src="js/app.js"></script>
+</body>
+</html>
+
+:root{--bg:#0A0A0A;--sf:#151310;--sf2:#1D1A15;--gold:#D4AF37;--gold2:#F2D675;--tx:#EFE8D8;--mu:#A39A86;--neon:#3DFF9A;--ln:rgba(212,175,55,.28);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:21px;letter-spacing:.06em;color:var(--gold2)}
+.brand svg{width:34px;height:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:800 15px Manrope,sans-serif;cursor:pointer;background:var(--neon);color:#04170D;box-shadow:0 0 18px rgba(61,255,154,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(61,255,154,.6)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;box-shadow:none}
+.hero{position:relative;padding:44px 0 26px;overflow:hidden}
+.hero .mark{position:absolute;right:-60px;top:-10px;width:340px;height:340px;opacity:.07}
+.hero h1{font-size:clamp(40px,9vw,76px);max-width:11ch;background:linear-gradient(120deg,var(--gold) 20%,var(--gold2) 50%,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:46ch;color:var(--mu);margin:14px 0 0}
+.picker{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0 8px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:16px;border:1px solid var(--ln);border-radius:16px;background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 2px,transparent 2px 14px),var(--sf);overflow:hidden;transition:border-color .2s,transform .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none}
+.tile h3{font-size:25px;color:var(--gold2)}
+.tile span{font-size:13px;color:var(--mu);margin-top:6px}
+.tile svg{position:absolute;right:10px;top:10px;width:30px;height:30px;opacity:.5}
+.tile.wide{grid-column:1/-1;min-height:110px}
+section{padding:34px 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-h h2{font-size:clamp(28px,6vw,40px);color:var(--gold2)}
+.sec-h p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.row .card{flex:0 0 200px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/5;background:radial-gradient(circle at 30% 20%,#2a2415,#12100c 70%);display:grid;place-items:center;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .wm{width:46%;opacity:.16}
+.ph .logo{position:absolute;left:8px;bottom:8px;width:26px;height:26px;opacity:.85}
+.tag{position:absolute;left:8px;top:8px;background:var(--neon);color:#04170D;font:800 11px Manrope;padding:3px 9px;border-radius:999px}
+.cb{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cb h3{font:700 15px/1.25 Manrope,sans-serif}
+.dots{display:flex;gap:7px;flex-wrap:wrap}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;outline:1px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.dot[aria-pressed=true]{border-color:var(--gold2);outline-color:var(--gold2)}
+.cb .btn{margin-top:auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.back{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:999px;padding:9px 16px;font:600 14px Manrope;cursor:pointer}
+.back:hover{border-color:var(--gold)}
+input[type=search]{flex:1;min-width:150px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;color:var(--tx);padding:10px 16px;font:400 15px Manrope}
+input[type=search]:focus{outline:2px solid var(--gold);outline-offset:1px}
+.pain{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0 0 22px;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,4.5vw,30px);line-height:1.2}
+.pain small{display:block;font:400 14px Manrope;color:var(--mu);margin-top:6px}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.more .tile{min-height:170px;background:linear-gradient(160deg,rgba(212,175,55,.18),transparent 60%),var(--sf2)}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.trust div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;font-size:14px;color:var(--mu)}
+.trust b{display:block;color:var(--gold2);font-size:15px;margin-bottom:2px}
+footer{border-top:1px solid var(--ln);padding:30px 0 90px;text-align:center;color:var(--mu);font-size:14px}
+footer svg{width:54px;height:54px;margin-bottom:8px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25}
+.empty{padding:30px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:14px}
+[hidden]{display:none!important}
+@media(min-width:720px){.picker{grid-template-columns:repeat(3,1fr)}.tile.wide{grid-column:auto;min-height:150px}.grid{grid-template-columns:repeat(4,1fr)}.more{grid-template-columns:repeat(4,1fr)}.trust{grid-template-columns:repeat(4,1fr)}.hero .mark{right:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.price{font:800 22px Manrope,sans-serif;color:var(--gold2)}
+.d{margin:0;color:var(--mu);font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-width:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:600 13px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.dot{outline-offset:1px}
+.hero .mark{opacity:.1}
+.more .tile.pic{background-size:cover;background-position:center}
+.grid .card.solo{grid-column:1/-1}
+@media(min-width:620px){.card.solo{flex-direction:row}.card.solo .ph{flex:0 0 44%;aspect-ratio:4/5}.card.solo .cb{padding:24px;justify-content:center;gap:12px}.card.solo .cb h3{font-size:22px}.card.solo .d{font-size:15px}}
+@media(min-width:720px){.picker{grid-template-columns:repeat(4,1fr)}.more{grid-template-columns:repeat(3,1fr)}}
+
+/* DEYVID STORE: edita aquí número, categorías, colores, tallas y precios */
+var IMG={
+ "cdn": "img/chaleco-dama-negro.jpg",
+ "cdv": "img/chaleco-dama-vino.jpg",
+ "cdr": "img/chaleco-dama-rojo.jpg",
+ "cka": "img/chaleco-caballero-azulino.jpg",
+ "ckp": "img/chaleco-caballero-plomo.jpg",
+ "ckv": "img/chaleco-caballero-verde-botella.jpg",
+ "len": "img/lentes-sol.jpg",
+ "ra": "img/reloj-azul.jpg",
+ "rn": "img/reloj-negro.jpg",
+ "j1": "img/coleccion-figura-luces.jpg",
+ "j2": "img/coleccion-figura-accion.jpg",
+ "cad": "img/casaca-dama-melon.jpg",
+ "cac": "img/casaca-caballero-plomo.jpg"
+};
+var WA="51954743338";
+var CATS={
+"chalecos-dama":{n:"Chalecos de dama",tag:"Abrigo sin perder estilo",pain:"¿Hace frío y no quieres tapar tu outfit?",sub:"Un chaleco abriga el torso, deja libres los brazos y combina con todo.",
+ items:[{n:"Chaleco de dama con forro de peluche",d:"Impermeable, con forro de peluche ultra cálido y corte princesa que se ajusta a tu figura.",c:[["Negro","#111","cdn"],["Vino","#6d1f2f","cdv"],["Rojo","#c0272d","cdr"]],s:[["S",38],["M",38],["L",38],["XL",42],["XXL",45]]}]},
+"chalecos-caballero":{n:"Chalecos de caballero",tag:"Ligero y con movimiento",pain:"¿Quieres abrigo, pero sin sentirte rígido?",sub:"Con capucha e interior abrigador, ideal para el trabajo y la calle.",
+ items:[{n:"Chaleco de caballero con capucha",d:"Acolchado ligero con capucha, forro interior y bolsillos con cierre.",c:[["Azulino","#1e63d8","cka"],["Plomo","#7a7a7a","ckp"],["Verde botella","#1f4a2c","ckv"]],s:[["S",45],["M",45],["L",45],["XL",50]]}]},
+"casacas-dama":{n:"Casacas de dama",tag:"Abrigo que sí te queda",pain:"¿Cansada de casacas que no abrigan o no te favorecen?",sub:"Interior de peluche, corte princesa y capucha desmontable con cierre.",
+ items:[{n:"Casaca de dama con capucha y peluche",d:"Interior de peluche para abrigo total, bolsillos con cierre y capucha desmontable.",c:[["Melón","#e0806a","cad"]],s:[["S",45],["M",45],["L",45]]}]},
+"casacas-caballero":{n:"Casacas de caballero",tag:"Presencia en cualquier lugar",pain:"¿Tu casaca ya no va con lo que quieres proyectar?",sub:"Casacas con capucha e interior abrigador, de día y de noche.",
+ items:[{n:"Casaca de caballero con capucha",d:"Acolchada, con interior de peluche y capucha para el frío fuerte.",c:[["Plomo","#6b6b6b","cac"]],s:[["S",55],["M",55],["L",55],["XL",60]]}]},
+"lentes":{n:"Lentes de sol",tag:"Protege tus ojos con estilo",pain:"¿El sol te molesta y tus lentes no te hacen ver bien?",sub:"Protección UV400 y lunas polarizadas para el día a día.",
+ items:[{n:"Lentes de sol deportivos UV400 polarizados",d:"Lunas espejadas y montura ligera, ideales para sol, calle y deporte.",c:[["Verde","#7bd45a","len"],["Rosa","#f07fb0","len"],["Naranja","#ff6a2b","len"]],s:[["Única",40]]}]},
+"relojes":{n:"Relojes",tag:"Que tu muñeca hable por ti",pain:"¿Tu reloj ya no dice quién eres?",sub:"Relojes con diseño llamativo para cualquier ocasión.",
+ items:[{n:"Reloj azul",c:[["Azul","#1f3a8a","ra"]],s:[["Única",160]]},{n:"Reloj negro",c:[["Negro","#111","rn"]],s:[["Única",160]]}]},
+"juguetes":{n:"Colecciones",tag:"Figuras para coleccionar",pain:"¿Buscas un regalo que sí emocione?",sub:"Figuras de colección para fans y coleccionistas.",
+ items:[{n:"Figura de colección con luces",c:[["Único","#3aa0ff","j1"]],s:[["Única",160]]},{n:"Figura de colección en acción",c:[["Único","#3aa0ff","j2"]],s:[["Única",160]]}]}
+};
+var $=function(s){return document.querySelector(s)};
+function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+$("#hWa").href=$("#fab").href=wa("Hola DEYVID STORE, quiero ver sus productos.");
+
+function card(k,i,tag){
+ var it=CATS[k].items[i],ci=0,si=0,a=document.createElement("article");
+ a.className="card"+(CATS[k].items.length==1?" solo":"");
+ var mc=it.c.length>1,ms=it.s.length>1;
+ a.innerHTML='<div class="ph"><img alt="'+it.n+'"><svg class="logo"><use href="#lg"/></svg>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div><div class="cb"><h3>'+it.n+'</h3>'+(it.d?'<p class="d">'+it.d+'</p>':'')+(mc?'<div class="dots" role="group" aria-label="Color"></div>':'')+(ms?'<div class="chips" role="group" aria-label="Talla"></div>':'')+'<div class="price"></div><a class="btn sm" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>';
+ var img=a.querySelector("img"),btn=a.querySelector(".btn"),pr=a.querySelector(".price");
+ function upd(){
+  var col=it.c[ci],sz=it.s[si];
+  img.src=IMG[col[2]];
+  pr.innerHTML="S/ "+sz[1];
+  btn.href=wa("Hola DEYVID STORE, quiero el "+it.n+(mc?" en color "+col[0]:"")+(ms?", talla "+sz[0]:"")+" (S/ "+sz[1]+").");
+ }
+ function group(sel,arr,mk,set){
+  var box=a.querySelector(sel);if(!box)return;
+  arr.forEach(function(v,j){var b=mk(v);b.setAttribute("aria-pressed",j==0);
+   b.onclick=function(){set(j);box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});upd()};box.appendChild(b)});
+ }
+ group(".dots",it.c,function(v){var d=document.createElement("button");d.className="dot";d.style.background=v[1];d.title=v[0];d.setAttribute("aria-label",v[0]);return d},function(j){ci=j});
+ group(".chips",it.s,function(v){var d=document.createElement("button");d.className="chip";d.textContent=v[0];return d},function(j){si=j});
+ upd();return a;
+}
+function tile(k,pic){
+ var c=CATS[k],a=document.createElement("a");a.className="tile"+(pic?" pic":"");a.href="#"+k;
+ if(pic)a.style.backgroundImage="linear-gradient(to top,rgba(10,10,10,.95) 18%,rgba(10,10,10,.1)),url("+IMG[c.items[0].c[0][2]]+")";
+ a.innerHTML='<svg><use href="#lg"/></svg><h3>'+c.n+'</h3><span>'+c.tag+'</span>';return a;
+}
+var keys=Object.keys(CATS);
+keys.forEach(function(k,i){$("#picker").appendChild(tile(k));$("#feat").appendChild(card(k,0,i%2?"Nuevo":"Más pedido"))});
+$("#picker").lastChild.classList.add("wide");
+
+var cur=null;
+function show(k){
+ if(!CATS[k]){cur=null;$("#home").hidden=false;$("#cat").hidden=true;document.title="DEYVID STORE | Catálogo";return}
+ cur=k;var c=CATS[k];
+ $("#home").hidden=true;$("#cat").hidden=false;$("#q").value="";$("#q").hidden=c.items.length<3;
+ $("#cTitle").textContent=c.n;$("#cPain").innerHTML=c.pain+"<small>"+c.sub+"</small>";
+ document.title=c.n+" | DEYVID STORE";
+ draw("");
+ var m=$("#more");m.innerHTML="";keys.filter(function(x){return x!=k}).forEach(function(x){m.appendChild(tile(x,true))});
+ window.scrollTo(0,0);
+}
+function draw(t){
+ var g=$("#grid");g.innerHTML="";var n=0;
+ CATS[cur].items.forEach(function(it,i){if(it.n.toLowerCase().indexOf(t.toLowerCase())>-1){g.appendChild(card(cur,i,i==0?"Nuevo":""));n++}});
+ $("#none").hidden=n>0;
+}
+$("#q").oninput=function(){if(cur)draw(this.value.trim())};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){e.preventDefault();try{history.replaceState(null,"",location.pathname)}catch(x){}show(null);window.scrollTo(0,0)}});
+function route(){show(location.hash.slice(1))}
+window.addEventListener("hashchange",route);route();
